@@ -23,7 +23,7 @@ Personal website of Óscar Córdova. This is a content-first, SSR React Router a
 .
 ├── app/
 │   ├── actions/              # Server-side data fetchers for external APIs
-│   │   ├── now-listening.server.ts   # Last.fm recent tracks
+│   │   ├── now-listening.server.ts   # ListenBrainz recent listens
 │   │   ├── now-playing.server.ts     # Nintendo Switch game from a gist
 │   │   ├── now-reading.server.ts     # Literal reading state
 │   │   └── now-watching.server.ts    # Letterboxd RSS feed
@@ -130,7 +130,6 @@ Copy `.env.example` to `.env` for local development. Required variables:
 |---|---|
 | `SESSION_SECRET` | Secret used to sign the theme cookie. Must be set in production. |
 | `UMAMI_ID` | Umami analytics website ID. Only injected in production builds. |
-| `LASTFM_API_KEY` | For the now-listening Last.fm API. |
 | `LITERAL_TOKEN` / `LITERAL_PROFILE_ID` / `LITERAL_API` | For the now-reading Literal Club GraphQL API. |
 | `NOW_PLAYING_URL` | URL to a raw JSON gist describing the currently played Nintendo Switch game. |
 
