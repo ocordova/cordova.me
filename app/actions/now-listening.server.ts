@@ -33,6 +33,15 @@ interface ListenBrainzResponse {
   payload?: { listens?: ListenBrainzListen[] };
 }
 
+// Some scrobblers only report the player's home page (e.g. Web Scrobbler on
+// YouTube Music sends "https://music.youtube.com/"), which says nothing about
+// the track. Only keep origin links that point somewhere specific.
+function trackLink(originUrl?: string): string | undefined {
+  if (!originUrl || !URL.canParse(originUrl)) return undefined;
+  const { pathname, search } = new URL(originUrl);
+  return pathname === "/" && !search ? undefined : originUrl;
+}
+
 export function toNowListening(
   listen: ListenBrainzListen,
   isPlaying: boolean
@@ -49,7 +58,7 @@ export function toNowListening(
       : "",
     url: mapping?.recording_mbid
       ? `https://musicbrainz.org/recording/${mapping.recording_mbid}`
-      : meta.additional_info?.origin_url ?? LISTENBRAINZ_PROFILE,
+      : trackLink(meta.additional_info?.origin_url) ?? LISTENBRAINZ_PROFILE,
     isPlaying: isPlaying || undefined,
     album: meta.release_name ?? "",
   };
