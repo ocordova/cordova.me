@@ -54,6 +54,21 @@ describe("toNowListening", () => {
     });
   });
 
+  it("ignores an origin link that is only a site's home page", () => {
+    const result = toNowListening(
+      {
+        track_metadata: {
+          artist_name: "Red Hot Chili Peppers",
+          track_name: "Californication",
+          additional_info: { origin_url: "https://music.youtube.com/" },
+        },
+      },
+      true
+    );
+
+    expect(result.url).toBe("https://listenbrainz.org/user/ocordova/");
+  });
+
   it("falls back to the ListenBrainz profile when there is no link", () => {
     const result = toNowListening(
       { track_metadata: { artist_name: "A", track_name: "B" } },
