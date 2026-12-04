@@ -1,5 +1,5 @@
 # cordova.me
 
-Project instructions have moved to [`AGENTS.md`](./AGENTS.md).
+The canonical project guide is `AGENTS.md`. The line below imports it so Claude Code loads the full guide, including the Git and pull request rules.
 
-This file is kept as a redirect for older references. The canonical project guide is `AGENTS.md`.
+@AGENTS.md
