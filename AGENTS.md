@@ -199,6 +199,7 @@ Visitors are fellow engineers, product people, and curious individuals discoveri
 - Do not add the Claude session link or `Claude-Session:` trailer to commit messages or pull request descriptions.
 - Use gitmoji for commit messages and PR titles: `✨ feat`, `🐛 fix`, `♻️ refactor`, `🧹 chore`, `📝 docs`, `✅ test`, `🔐 security`.
 - Do NOT include `Co-Authored-By` lines in commit messages.
+- Do NOT add a "Generated with Claude Code" line (or any other tool attribution) to pull request descriptions.
 - When creating PRs, use this template for the body:
 
   ```markdown
